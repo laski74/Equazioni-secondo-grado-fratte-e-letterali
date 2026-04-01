@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equazioni di 2° Grado · Esercitazione</title>
+<style>
+:root{
+  --indaco:#1a237e;--viola:#6a1b9a;--blu:#1565c0;
+  --oro:#f57f17;--verde:#2e7d32;--bg:#f0f2f8;
+  --card:#ffffff;--text:#212121;
+  --shadow:0 2px 10px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,#0d1b6e 0%,var(--indaco) 60%,#283593 100%);
+  color:#fff;padding:18px 28px;box-shadow:0 4px 16px rgba(0,0,0,.35);
+  display:flex;align-items:center;gap:14px}
+.site-header .icon{font-size:2rem}
+.site-header h1{font-size:1.55rem;font-weight:800;letter-spacing:.3px}
+.site-header p{font-size:.85rem;opacity:.75;margin-top:3px}
+
+/* TABS */
+.tab-nav{display:flex;background:#fff;border-bottom:3px solid #dde1f0;
+  padding:0 20px;gap:2px;position:sticky;top:0;z-index:99;
+  box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.tab-btn{padding:14px 22px;border:none;background:none;cursor:pointer;
+  font-size:.92rem;font-weight:700;color:#78909c;
+  border-bottom:3px solid transparent;margin-bottom:-3px;
+  transition:all .22s;white-space:nowrap;letter-spacing:.2px}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.at{color:var(--indaco);border-color:var(--indaco)}
+.tab-btn.af{color:var(--viola);border-color:var(--viola)}
+.tab-btn.al{color:var(--blu);border-color:var(--blu)}
+
+/* CONTENT */
+.tab-content{display:none;padding:28px 18px;max-width:980px;margin:0 auto}
+.tab-content.active{display:block}
+
+/* TEORIA */
+.t-section{background:var(--card);border-radius:14px;padding:22px 26px;
+  margin-bottom:18px;box-shadow:var(--shadow);border-left:5px solid var(--indaco)}
+.t-section h2{color:var(--indaco);font-size:1.2rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.t-section h3{color:var(--indaco);font-size:1rem;margin:14px 0 8px;font-weight:700}
+.t-section p{line-height:1.75;margin-bottom:9px;font-size:.95rem}
+.t-section ul{margin-left:22px;line-height:1.9;font-size:.94rem}
+.t-section ol{margin-left:22px;line-height:1.9;font-size:.94rem}
+
+.formula-box{background:#e8eaf6;border:2px solid var(--indaco);border-radius:10px;
+  padding:14px 20px;margin:12px 0;text-align:center;font-size:1.05rem}
+.formula-box .flabel{font-size:.75rem;color:var(--indaco);font-weight:800;
+  text-transform:uppercase;letter-spacing:1.2px;margin-bottom:7px}
+
+.warn{background:#fff8e1;border-left:4px solid #f9a825;padding:11px 15px;
+  border-radius:4px;margin:10px 0;font-size:.9rem;line-height:1.65}
+.tip{background:#e8f5e9;border-left:4px solid #43a047;padding:11px 15px;
+  border-radius:4px;margin:10px 0;font-size:.9rem;line-height:1.65}
+
+/* SECTION HEADER */
+.sec-hdr{display:flex;align-items:center;gap:14px;margin-bottom:18px;
+  padding:16px 20px;border-radius:14px;color:#fff}
+.sec-hdr.sf{background:linear-gradient(135deg,var(--viola),#8e24aa)}
+.sec-hdr.sl{background:linear-gradient(135deg,var(--blu),#1976d2)}
+.sec-hdr h2{font-size:1.2rem;font-weight:800}
+.sec-hdr p{font-size:.82rem;opacity:.85;margin-top:3px}
+
+/* PROGRESS */
+.prog-wrap{margin-bottom:22px}
+.prog-lbl{font-size:.83rem;color:#607d8b;margin-bottom:5px}
+.prog-bar-bg{background:#e0e0e0;border-radius:20px;height:9px;overflow:hidden}
+.prog-bar{height:100%;border-radius:20px;transition:width .4s ease;width:0%}
+.pbf{background:var(--viola)}
+.pbl{background:var(--blu)}
+
+/* EXERCISE CARDS */
+.ex-grid{display:flex;flex-direction:column;gap:14px}
+.ex-card{background:var(--card);border-radius:12px;padding:18px 20px;
+  box-shadow:var(--shadow);border-left:5px solid #cfd8dc;
+  transition:transform .18s,box-shadow .18s}
+.ex-card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.13)}
+.ex-card.ef{border-left-color:var(--viola)}
+.ex-card.el{border-left-color:var(--blu)}
+.ex-card.done{opacity:.65;background:#fafafa}
+
+.ex-top{display:flex;align-items:flex-start;gap:12px}
+.ex-badge{border-radius:8px;padding:4px 11px;font-weight:800;font-size:.85rem;
+  flex-shrink:0;margin-top:2px;color:#fff;letter-spacing:.3px}
+.baf{background:var(--viola)}
+.bal{background:var(--blu)}
+.ex-eq{font-size:.97rem;line-height:1.9;flex:1}
+.ex-res{display:inline-flex;align-items:center;background:#e8eaf6;color:var(--indaco);
+  padding:2px 10px;border-radius:20px;font-size:.78rem;font-weight:700;
+  margin-left:8px;white-space:nowrap;flex-shrink:0}
+
+.ex-chk-wrap{margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:6px}
+.ex-chk-wrap label{font-size:.78rem;color:#90a4ae;cursor:pointer}
+.ex-chk-wrap input[type=checkbox]{width:20px;height:20px;cursor:pointer;accent-color:var(--verde)}
+
+.ex-btns{display:flex;gap:10px;margin-top:13px;flex-wrap:wrap}
+.btn-h{background:#fff8e1;border:2px solid #f9a825;color:#795200;
+  padding:7px 15px;border-radius:8px;cursor:pointer;font-size:.84rem;font-weight:700;transition:all .18s}
+.btn-h:hover{background:#f9a825;color:#fff}
+
+
+.hint-box{display:none;background:#fff8e1;border:1px solid #f9a825;border-radius:8px;
+  padding:12px 15px;margin-top:12px;font-size:.9rem;line-height:1.7;
+  animation:sd .28s ease}
+.hint-box.on{display:block}
+
+.sol-box{display:none;background:#e8f5e9;border:1px solid #43a047;border-radius:8px;
+  padding:14px 16px;margin-top:12px;font-size:.9rem;line-height:1.85;
+  animation:sd .28s ease}
+.sol-box.on{display:block}
+.sol-title{font-weight:800;color:#1b5e20;margin-bottom:8px;font-size:.93rem}
+
+@keyframes sd{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+
+/* MATH */
+.f{display:inline-flex;flex-direction:column;align-items:center;
+  vertical-align:middle;font-size:.93em;margin:0 2px;line-height:1.2}
+.n{border-bottom:1.5px solid currentColor;padding:0 3px 1px;text-align:center;min-width:10px}
+.d{padding:1px 3px 0;text-align:center;min-width:10px}
+.sq{display:inline-flex;align-items:flex-end;vertical-align:middle}
+.sq .ss{font-size:1.1em;line-height:1;margin-right:0}
+.sq .sc{border-top:1.5px solid currentColor;padding:0 2px;line-height:1.4;font-size:.94em}
+
+/* MODAL */
+.unlock-banner{display:flex;align-items:center;justify-content:space-between;
+  background:#fff3e0;border:2px solid #e65100;border-radius:10px;
+  padding:12px 18px;margin-bottom:18px;gap:14px}
+.unlock-banner.unlocked{background:#e8f5e9;border-color:#2e7d32}
+.unlock-banner .ub-text{font-size:.9rem;font-weight:600;color:#e65100;flex:1}
+.unlock-banner.unlocked .ub-text{color:#1b5e20}
+.btn-unlock{background:#e65100;color:#fff;border:none;padding:9px 18px;
+  border-radius:8px;cursor:pointer;font-weight:700;font-size:.88rem;transition:background .2s;white-space:nowrap}
+.btn-unlock:hover{background:#bf360c}
+.btn-unlock.unlocked{background:#2e7d32;cursor:default}
+.btn-s{background:#e8f5e9;border:2px solid #43a047;color:#1a5c1f;
+  padding:7px 15px;border-radius:8px;cursor:pointer;font-size:.84rem;font-weight:700;transition:all .18s}
+.btn-s:hover{background:#43a047;color:#fff}
+.btn-s.locked{border-color:#b0bec5;background:#f5f5f5;color:#90a4ae;cursor:not-allowed}
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.52);
+  z-index:1000;align-items:center;justify-content:center}
+.modal-ov.on{display:flex}
+.modal{background:#fff;border-radius:16px;padding:30px;width:350px;
+  max-width:92vw;box-shadow:0 22px 60px rgba(0,0,0,.32);
+  animation:pop .28s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.modal h3{color:var(--verde);margin-bottom:7px;font-size:1.1rem}
+.modal p{color:#757575;font-size:.88rem;margin-bottom:18px;line-height:1.5}
+.modal input{width:100%;padding:11px 15px;border:2px solid #e0e0e0;border-radius:8px;
+  font-size:.97rem;margin-bottom:14px;outline:none;transition:border-color .2s}
+.modal input:focus{border-color:var(--verde)}
+.merr{color:#d32f2f;font-size:.83rem;margin-top:-8px;margin-bottom:12px;display:none}
+.merr.on{display:block}
+.m-btns{display:flex;gap:10px}
+.btn-ok{flex:1;background:var(--verde);color:#fff;border:none;padding:11px;
+  border-radius:8px;cursor:pointer;font-weight:700;font-size:.93rem;transition:background .2s}
+.btn-ok:hover{background:#1b5e20}
+.btn-no{background:#f5f5f5;color:#616161;border:none;padding:11px 18px;
+  border-radius:8px;cursor:pointer;font-weight:700;transition:background .2s}
+.btn-no:hover{background:#e0e0e0}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .site-header h1{font-size:1.15rem}
+  .tab-btn{padding:11px 12px;font-size:.82rem}
+  .ex-card{padding:14px}
+  .t-section{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="icon">📐</span>
+  <div>
+    <h1>Equazioni di Secondo Grado</h1>
+    <p>Schede di teoria · Equazioni fratte · Equazioni letterali</p>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn at" onclick="showTab('teoria',this,'t')">📖 Teoria</button>
+  <button class="tab-btn" onclick="showTab('fratte',this,'f')">🔢 Eq. Fratte (20)</button>
+  <button class="tab-btn" onclick="showTab('letterali',this,'l')">🔡 Eq. Letterali (20)</button>
+</nav>
+
+<!-- ===== TAB TEORIA ===== -->
+<div id="tab-teoria" class="tab-content active">
+
+<div class="t-section">
+<h2>📌 Definizione e forma normale</h2>
+<p>Un'<strong>equazione di secondo grado</strong> nell'incognita <em>x</em> è un'equazione riducibile alla <strong>forma normale</strong>:</p>
+<div class="formula-box">
+  <div class="flabel">Forma normale</div>
+  ax² + bx + c = 0 &nbsp;&nbsp; con a ≠ 0
+</div>
+<p>I numeri reali <em>a</em>, <em>b</em>, <em>c</em> si chiamano <strong>coefficienti</strong>: <em>a</em> è il coefficiente del termine di 2° grado, <em>b</em> del termine di 1° grado, <em>c</em> è il termine noto.</p>
+</div>
+
+<div class="t-section">
+<h2>🔺 Il discriminante Δ</h2>
+<p>Il <strong>discriminante</strong> è il numero:</p>
+<div class="formula-box">
+  <div class="flabel">Discriminante</div>
+  Δ = b² − 4ac
+</div>
+<p>Il segno di Δ determina il numero di soluzioni reali:</p>
+<ul>
+  <li><strong>Δ &gt; 0</strong> → due soluzioni reali <em>distinte</em></li>
+  <li><strong>Δ = 0</strong> → una soluzione reale <em>doppia</em> (coincidente)</li>
+  <li><strong>Δ &lt; 0</strong> → nessuna soluzione reale (<em>impossibile</em> in ℝ)</li>
+</ul>
+</div>
+
+<div class="t-section">
+<h2>➗ Formula risolutiva completa</h2>
+<div class="formula-box">
+  <div class="flabel">Formula di Bhaskara</div>
+  x<sub>1,2</sub> = <span class="f"><span class="n">−b ± <span class="sq"><span class="ss">√</span><span class="sc">b² − 4ac</span></span></span><span class="d">2a</span></span>
+</div>
+
+<h3>Formula ridotta (b pari)</h3>
+<p>Se <em>b</em> è un numero pari, scrivo b = 2b′ e uso la formula ridotta più comoda:</p>
+<div class="formula-box">
+  <div class="flabel">Formula ridotta (b = 2b′)</div>
+  x<sub>1,2</sub> = <span class="f"><span class="n">−b′ ± <span class="sq"><span class="ss">√</span><span class="sc">b′² − ac</span></span></span><span class="d">a</span></span>
+  &nbsp;&nbsp;&nbsp; dove Δ′ = b′² − ac
+</div>
+<div class="tip">Con la formula ridotta si evitano calcoli con numeri grandi: si divide subito per 2.</div>
+</div>
+
+<div class="t-section">
+<h2>📏 Relazioni di Vieta</h2>
+<p>Se x₁ e x₂ sono le soluzioni di ax² + bx + c = 0, allora:</p>
+<div class="formula-box">
+  x₁ + x₂ = −<span class="f"><span class="n">b</span><span class="d">a</span></span>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  x₁ · x₂ = <span class="f"><span class="n">c</span><span class="d">a</span></span>
+</div>
+<div class="tip">Le relazioni di Vieta permettono di <em>verificare</em> rapidamente le soluzioni trovate.</div>
+</div>
+
+<div class="t-section">
+<h2>⚡ Casi particolari</h2>
+<h3>Equazione spuria (c = 0): &nbsp; ax² + bx = 0</h3>
+<p>Si raccoglie x: x(ax + b) = 0 → x = 0 oppure x = −b/a. <strong>Due soluzioni sempre reali.</strong></p>
+
+<h3>Equazione pura (b = 0): &nbsp; ax² + c = 0</h3>
+<p>x² = −c/a. Le soluzioni esistono se e solo se −c/a ≥ 0, cioè a e c hanno segni opposti.</p>
+
+<h3>Equazione monomia (b = 0, c = 0): &nbsp; ax² = 0</h3>
+<p>x = 0 <strong>soluzione doppia</strong>.</p>
+
+<h3>Equazione incompleta (b ≠ 0, c = 0): già vista sopra.</h3>
+<div class="warn">Attenzione: non si deve semplificare x da entrambi i membri (si perderebbe la soluzione x = 0)!</div>
+</div>
+
+<div class="t-section">
+<h2>🔗 Equazioni fratte — Metodo risolutivo</h2>
+<p>Un'equazione si dice <strong>fratta</strong> se l'incognita compare al denominatore di almeno una frazione.</p>
+<h3>Metodo in 4 passi:</h3>
+<ol>
+  <li><strong>Trova le C.E.</strong> (Condizioni di Esistenza): i valori di x che annullano i denominatori vanno <em>esclusi</em>.</li>
+  <li><strong>Calcola il M.C.M.</strong> di tutti i denominatori.</li>
+  <li><strong>Moltiplica tutti i termini</strong> per il M.C.M., ottenendo un'equazione intera.</li>
+  <li><strong>Risolvi</strong> e <strong>controlla</strong> che le soluzioni non coincidano con i valori esclusi dalla C.E.</li>
+</ol>
+<div class="warn">Se una soluzione trovata viola la C.E., va <em>scartata</em>: l'equazione diventa impossibile (o ha meno soluzioni del previsto).</div>
+<div class="tip">Fattorizza sempre i denominatori prima di calcolare il M.C.M.!</div>
+</div>
+
+<div class="t-section">
+<h2>🔡 Equazioni letterali — Discussione</h2>
+<p>Un'equazione letterale di 2° grado è della forma ax² + bx + c = 0 dove a, b, c dipendono da un <strong>parametro</strong> (es. k, b, m, …).</p>
+<h3>Schema di discussione:</h3>
+<ol>
+  <li><strong>Studia A = 0</strong>: se il coefficiente del termine di 2° grado si annulla, l'equazione diventa lineare (o indeterminata/impossibile).</li>
+  <li><strong>Se A ≠ 0</strong>: calcola Δ = B² − 4AC e studia il segno di Δ al variare del parametro.</li>
+  <li><strong>Scrivi la sintesi</strong>: elenca le soluzioni per ogni caso del parametro.</li>
+</ol>
+<h3>Equazioni letterali fratte:</h3>
+<p>Oltre ai passi precedenti, occorre:</p>
+<ul>
+  <li>Imporre le C.E. per l'<em>incognita</em> (valori esclusi rendono l'equazione impossibile)</li>
+  <li>Imporre le C.E. per il <em>parametro</em> (valori esclusi rendono l'equazione priva di significato)</li>
+  <li>Confrontare le soluzioni con entrambe le C.E.</li>
+</ul>
+<div class="tip">Organizza sempre la discussione in una tabella o schema riepilogativo con tutti i casi del parametro.</div>
+</div>
+
+</div><!-- fine tab-teoria -->
+
+
+<!-- ===== TAB FRATTE ===== -->
+<div id="tab-fratte" class="tab-content">
+  <div class="sec-hdr sf">
+    <span style="font-size:1.8rem">🔢</span>
+    <div>
+      <h2>Equazioni Numeriche Fratte</h2>
+      <p>20 esercizi selezionati – Capitolo 15, esercizi 321–362</p>
+    </div>
+  </div>
+  <div class="unlock-banner" id="ub-f">
+    <span class="ub-text" id="ub-f-text">🔒 Svolgimenti bloccati — inserisci la password una sola volta per sbloccarli tutti</span>
+    <button class="btn-unlock" id="ub-f-btn" onclick="openUnlock()">🔓 Sblocca svolgimenti</button>
+  </div>
+  <div class="prog-wrap">
+    <p class="prog-lbl">Completati: <span id="cnt-f">0</span> / 20</p>
+    <div class="prog-bar-bg"><div class="prog-bar pbf" id="pb-f"></div></div>
+  </div>
+  <div id="exf" class="ex-grid"></div>
+</div>
+
+
+<!-- ===== TAB LETTERALI ===== -->
+<div id="tab-letterali" class="tab-content">
+  <div class="sec-hdr sl">
+    <span style="font-size:1.8rem">🔡</span>
+    <div>
+      <h2>Equazioni Letterali di 2° Grado</h2>
+      <p>20 esercizi selezionati – Capitolo 15, esercizi 416–446</p>
+    </div>
+  </div>
+  <div class="unlock-banner" id="ub-l">
+    <span class="ub-text" id="ub-l-text">🔒 Svolgimenti bloccati — inserisci la password una sola volta per sbloccarli tutti</span>
+    <button class="btn-unlock" id="ub-l-btn" onclick="openUnlock()">🔓 Sblocca svolgimenti</button>
+  </div>
+  <div class="prog-wrap">
+    <p class="prog-lbl">Completati: <span id="cnt-l">0</span> / 20</p>
+    <div class="prog-bar-bg"><div class="prog-bar pbl" id="pb-l"></div></div>
+  </div>
+  <div id="exl" class="ex-grid"></div>
+</div>
+
+
+<!-- MODAL PASSWORD -->
+<div id="modal" class="modal-ov">
+  <div class="modal">
+    <h3>🔓 Sblocca tutti gli svolgimenti</h3>
+    <p>Inserisci la password <strong>una sola volta</strong> per sbloccare tutti gli svolgimenti guidati.</p>
+    <input type="password" id="minput" placeholder="Password…" onkeydown="if(event.key==='Enter')checkPass()">
+    <div id="merr" class="merr">❌ Password errata. Riprova!</div>
+    <div class="m-btns">
+      <button class="btn-no" onclick="closeModal()">Annulla</button>
+      <button class="btn-ok" onclick="checkPass()">✓ Conferma</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ========================
+// HELPER MATH BUILDERS
+// ========================
+const F=(n,d)=>`<span class="f"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+const SQ=c=>`<span class="sq"><span class="ss">√</span><span class="sc">${c}</span></span>`;
+const PM='±';
+
+// ========================
+// EQUAZIONI FRATTE DATA
+// ========================
+const fratteEx=[
+{num:321,
+ eq:`x − ${F(6,'x')} = ${F('2 + x²','2x')} + ${F(13,2)}`,
+ res:'−1 ; 14',
+ hint:'Il M.C.M. di x e 2x è 2x. Imponi C.E.: x ≠ 0, poi moltiplica tutto per 2x.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0 &nbsp;|&nbsp; <b>M.C.M. = 2x</b><br>
+Molt. per 2x: &nbsp; 2x² − 12 = 2 + x² + 13x<br>
+→ x² − 13x − 14 = 0<br>
+→ (x + 1)(x − 14) = 0<br>
+<b>✓ x = −1 &nbsp; oppure &nbsp; x = 14</b>`
+},
+{num:322,
+ eq:`${F(4,'x')} + ${F(1,'x − 1')} = 1`,
+ res:'3 ± √5',
+ hint:'M.C.M. = x(x−1). C.E.: x ≠ 0, x ≠ 1. Riduci allo stesso denominatore.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, x ≠ 1 &nbsp;|&nbsp; <b>M.C.M. = x(x−1)</b><br>
+Molt.: &nbsp; 4(x−1) + x = x(x−1)<br>
+→ 4x − 4 + x = x² − x<br>
+→ x² − 6x + 4 = 0<br>
+Δ = 36 − 16 = 20 &nbsp;→&nbsp; ${SQ(20)} = 2${SQ(5)}<br>
+<b>✓ x = 3 ± ${SQ(5)}</b> (entrambe ammissibili)`
+},
+{num:325,
+ eq:`${F('x','x − 3')} = 2&thinsp;(1 + ${F(1,'x')})`,
+ res:'2 ± √10',
+ hint:'Scrivi 2(1+1/x) = 2 + 2/x. C.E.: x ≠ 0, x ≠ 3. M.C.M. = x(x−3).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, x ≠ 3 &nbsp;|&nbsp; <b>M.C.M. = x(x−3)</b><br>
+x² = 2x(x−3) + 2(x−3)<br>
+→ x² = 2x² − 6x + 2x − 6<br>
+→ 0 = x² − 4x − 6<br>
+Δ = 16 + 24 = 40 &nbsp;→&nbsp; ${SQ(40)} = 2${SQ(10)}<br>
+<b>✓ x = 2 ± ${SQ(10)}</b>`
+},
+{num:326,
+ eq:`${F('x − 3','2x + 3')} = ${F(1,'x − 1')}`,
+ res:'0 ; 6',
+ hint:'C.E.: x ≠ −3/2, x ≠ 1. Usa il prodotto incrociato (o M.C.M. = (2x+3)(x−1)).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ −${F(3,2)}, x ≠ 1<br>
+Prodotto incrociato: (x−3)(x−1) = 2x + 3<br>
+→ x² − 4x + 3 = 2x + 3<br>
+→ x² − 6x = 0 &nbsp;→&nbsp; x(x − 6) = 0<br>
+<b>✓ x = 0 &nbsp; oppure &nbsp; x = 6</b>`
+},
+{num:327,
+ eq:`${F('t','t + 4')} + ${F('t + 1','2t')} = ${F('t − 1','2t + 8')}`,
+ res:'−1 ; −2',
+ hint:'Nota che 2t + 8 = 2(t + 4). C.E.: t ≠ 0, t ≠ −4. M.C.M. = 2t(t + 4).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> t ≠ 0, t ≠ −4 &nbsp;|&nbsp; <b>M.C.M. = 2t(t+4)</b><br>
+2t² + (t+1)(t+4) = t(t−1)<br>
+→ 2t² + t² + 5t + 4 = t² − t<br>
+→ 2t² + 6t + 4 = 0<br>
+→ t² + 3t + 2 = 0 &nbsp;→&nbsp; (t+1)(t+2) = 0<br>
+<b>✓ t = −1 &nbsp; oppure &nbsp; t = −2</b>`
+},
+{num:328,
+ eq:`${F('2x','x − 2')} + ${F('5(x − 4)','x² − 4')} = 4`,
+ res:`${F(1,2)} ; 4`,
+ hint:'Nota che x² − 4 = (x−2)(x+2). C.E.: x ≠ ±2. M.C.M. = (x−2)(x+2).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ ±2 &nbsp;|&nbsp; <b>M.C.M. = (x−2)(x+2)</b><br>
+2x(x+2) + 5(x−4) = 4(x²−4)<br>
+→ 2x² + 4x + 5x − 20 = 4x² − 16<br>
+→ 0 = 2x² − 9x + 4<br>
+Δ = 81 − 32 = 49 &nbsp;→&nbsp; ${SQ(49)} = 7<br>
+x = ${F('9 ± 7','4')} &nbsp;→&nbsp; <b>✓ x = 4 &nbsp; oppure &nbsp; x = ${F(1,2)}</b>`
+},
+{num:329,
+ eq:`${F('x + 3','x + 2')} + ${F(1,'(x+1)(x+2)')} = 2`,
+ res:'0',
+ hint:'C.E.: x ≠ −2, x ≠ −1. M.C.M. = (x+1)(x+2).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ −2, x ≠ −1 &nbsp;|&nbsp; <b>M.C.M. = (x+1)(x+2)</b><br>
+(x+3)(x+1) + 1 = 2(x+1)(x+2)<br>
+→ x²+4x+3+1 = 2(x²+3x+2)<br>
+→ x²+4x+4 = 2x²+6x+4<br>
+→ 0 = x²+2x = x(x+2)<br>
+x = 0 ✓ &nbsp; oppure &nbsp; x = −2 ✗ (esclusa da C.E.)<br>
+<b>✓ x = 0</b>`
+},
+{num:330,
+ eq:`${F(2,'x+1')} − ${F(3,'x')} = ${F('x−1','2x+2')} − ${F('x²+3','x²+x')}`,
+ res:'1',
+ hint:'Nota: x²+x = x(x+1), 2x+2 = 2(x+1). C.E.: x ≠ 0, x ≠ −1. M.C.M. = 2x(x+1).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, x ≠ −1 &nbsp;|&nbsp; <b>M.C.M. = 2x(x+1)</b><br>
+4x − 6(x+1) = x(x−1) − 2(x²+3)<br>
+→ 4x − 6x − 6 = x² − x − 2x² − 6<br>
+→ −2x − 6 = −x² − x − 6<br>
+→ x² − x = 0 &nbsp;→&nbsp; x(x−1) = 0<br>
+x = 0 ✗ (esclusa) &nbsp; oppure &nbsp; x = 1 ✓<br>
+<b>✓ x = 1</b>`
+},
+{num:333,
+ eq:`${F('x − 2','5x − 1')} + ${F(2,5)} = ${F('x²','5x − 1')}`,
+ res:'impossibile',
+ hint:'C.E.: x ≠ 1/5. M.C.M. = 5(5x−1). Attenzione al segno di Δ!',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ ${F(1,5)} &nbsp;|&nbsp; <b>M.C.M. = 5(5x−1)</b><br>
+5(x−2) + 2(5x−1) = 5x²<br>
+→ 5x − 10 + 10x − 2 = 5x²<br>
+→ 5x² − 15x + 12 = 0<br>
+Δ = 225 − 240 = −15 < 0<br>
+<b>✗ Impossibile in ℝ</b>`
+},
+{num:334,
+ eq:`${F('3x + 1','x')} + 3 = ${F('25x − 4','x² + 2x')}`,
+ res:'1 (doppia)',
+ hint:'Nota: x² + 2x = x(x+2). C.E.: x ≠ 0, x ≠ −2. M.C.M. = x(x+2).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, x ≠ −2 &nbsp;|&nbsp; <b>M.C.M. = x(x+2)</b><br>
+(3x+1)(x+2) + 3x(x+2) = 25x − 4<br>
+→ 3x²+7x+2 + 3x²+6x = 25x − 4<br>
+→ 6x² + 13x + 2 = 25x − 4<br>
+→ 6x² − 12x + 6 = 0 &nbsp;→&nbsp; x² − 2x + 1 = 0<br>
+→ (x − 1)² = 0<br>
+<b>✓ x = 1 (doppia)</b>`
+},
+{num:335,
+ eq:`${F(3,'2x+3')} − ${F('x−2','2x²−3x')} − ${F('6x−4','4x²−9')} = 0`,
+ res:'1 ; −3',
+ hint:'Fattorizza: 2x²−3x = x(2x−3), 4x²−9 = (2x−3)(2x+3). M.C.M. = x(2x−3)(2x+3).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, x ≠ ${F(3,2)}, x ≠ −${F(3,2)}<br>
+<b>M.C.M. = x(2x−3)(2x+3)</b><br>
+3x(2x−3) − (x−2)(2x+3) − x(6x−4) = 0<br>
+→ 6x²−9x − (2x²−x−6) − 6x²+4x = 0<br>
+→ −2x² − 4x + 6 = 0 &nbsp;→&nbsp; x² + 2x − 3 = 0<br>
+→ (x+3)(x−1) = 0<br>
+<b>✓ x = 1 &nbsp; oppure &nbsp; x = −3</b>`
+},
+{num:340,
+ eq:`${F('x','x²+2x')} + ${F(1,'x')} = ${F('x+1','x+2')} − 2`,
+ res:'−1 ; −3',
+ hint:'Nota: x²+2x = x(x+2). C.E.: x ≠ 0, x ≠ −2. M.C.M. = x(x+2).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, x ≠ −2 &nbsp;|&nbsp; <b>M.C.M. = x(x+2)</b><br>
+1 + (x+2) = x(x+1) − 2x(x+2)<br>
+→ x + 3 = x² + x − 2x² − 4x<br>
+→ x + 3 = −x² − 3x<br>
+→ x² + 4x + 3 = 0 &nbsp;→&nbsp; (x+1)(x+3) = 0<br>
+<b>✓ x = −1 &nbsp; oppure &nbsp; x = −3</b>`
+},
+{num:341,
+ eq:`4&thinsp;(${F('x','x−3')} + ${F(1,'x')}) = ${F('−13','x²−3x')}`,
+ res:'−1/2 (doppia)',
+ hint:'x²−3x = x(x−3). C.E.: x ≠ 0, x ≠ 3. M.C.M. = x(x−3). Moltiplica e semplifica.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, x ≠ 3 &nbsp;|&nbsp; <b>M.C.M. = x(x−3)</b><br>
+4[x² + (x−3)] = −13<br>
+→ 4x² + 4x − 12 = −13<br>
+→ 4x² + 4x + 1 = 0<br>
+→ (2x + 1)² = 0<br>
+<b>✓ x = −${F(1,2)} (doppia)</b>`
+},
+{num:343,
+ eq:`3 · ${F('x−1','x−2')} + ${F('x(x−5)','2x−4')} = 0`,
+ res:'−3',
+ hint:'Nota: 2x − 4 = 2(x−2). C.E.: x ≠ 2. M.C.M. = 2(x−2).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 2 &nbsp;|&nbsp; <b>M.C.M. = 2(x−2)</b><br>
+6(x−1) + x(x−5) = 0<br>
+→ 6x − 6 + x² − 5x = 0<br>
+→ x² + x − 6 = 0 &nbsp;→&nbsp; (x+3)(x−2) = 0<br>
+x = −3 ✓ &nbsp; oppure &nbsp; x = 2 ✗ (esclusa dalla C.E.)<br>
+<b>✓ x = −3</b>`
+},
+{num:344,
+ eq:`1 − ${F(1,'(x+1)²')} − ${F('2x','x+1')} = 0`,
+ res:'0 (doppia)',
+ hint:'C.E.: x ≠ −1. M.C.M. = (x+1)². Moltiplica tutto per (x+1)².',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ −1 &nbsp;|&nbsp; <b>M.C.M. = (x+1)²</b><br>
+(x+1)² − 1 − 2x(x+1) = 0<br>
+→ x²+2x+1 − 1 − 2x²−2x = 0<br>
+→ −x² = 0<br>
+<b>✓ x = 0 (doppia)</b>`
+},
+{num:345,
+ eq:`${F(2,'x')} + ${F(1,'x(2−x)')} = ${F('3x','2−x')}`,
+ res:'1 ; −5/3',
+ hint:'C.E.: x ≠ 0, x ≠ 2. M.C.M. = x(2−x). Attenzione ai segni!',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, x ≠ 2 &nbsp;|&nbsp; <b>M.C.M. = x(2−x)</b><br>
+2(2−x) + 1 = 3x²<br>
+→ 4 − 2x + 1 = 3x²<br>
+→ 3x² + 2x − 5 = 0<br>
+→ (3x + 5)(x − 1) = 0<br>
+<b>✓ x = 1 &nbsp; oppure &nbsp; x = −${F(5,3)}</b>`
+},
+{num:346,
+ eq:`${F('9a(a+1)','(a+2)²')} = 1 + ${F('3a','a+2')}`,
+ res:'−4/5 ; 1',
+ hint:'C.E.: a ≠ −2. M.C.M. = (a+2)². Moltiplica tutto per (a+2)².',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> a ≠ −2 &nbsp;|&nbsp; <b>M.C.M. = (a+2)²</b><br>
+9a(a+1) = (a+2)² + 3a(a+2)<br>
+→ 9a²+9a = a²+4a+4+3a²+6a<br>
+→ 9a²+9a = 4a²+10a+4<br>
+→ 5a² − a − 4 = 0<br>
+→ (5a + 4)(a − 1) = 0<br>
+<b>✓ a = −${F(4,5)} &nbsp; oppure &nbsp; a = 1</b>`
+},
+{num:349,
+ eq:`${F('3x','(x−2)²')} − ${F('1+3x','x²−4')} = ${F(1,'x²+2x')}`,
+ res:'−1 ; 2/5',
+ hint:'Fattorizza: x²−4 = (x−2)(x+2), x²+2x = x(x+2). M.C.M. = x(x−2)²(x+2).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, x ≠ ±2 &nbsp;|&nbsp; <b>M.C.M. = x(x−2)²(x+2)</b><br>
+3x²(x+2) − x(1+3x)(x−2) = (x−2)²<br>
+→ 3x³+6x² − x(3x²−5x−2) = x²−4x+4<br>
+→ 3x³+6x² − 3x³+5x²+2x = x²−4x+4<br>
+→ 11x²+2x = x²−4x+4<br>
+→ 10x²+6x−4 = 0 &nbsp;→&nbsp; 5x²+3x−2 = 0<br>
+→ (5x−2)(x+1) = 0<br>
+<b>✓ x = −1 &nbsp; oppure &nbsp; x = ${F(2,5)}</b>`
+},
+{num:361,
+ eq:`4·(${F('x+3','2−x')})² − 4·${F('x+3','2−x')} = −1`,
+ res:'−4/3 (doppia)',
+ hint:'Poni t = (x+3)/(2−x). Ottieni 4t²−4t+1 = 0. C.E.: x ≠ 2.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 2 &nbsp;|&nbsp; Poniamo t = ${F('x+3','2−x')}<br>
+4t² − 4t + 1 = 0 &nbsp;→&nbsp; (2t − 1)² = 0 &nbsp;→&nbsp; t = ${F(1,2)}<br>
+Quindi: ${F('x+3','2−x')} = ${F(1,2)}<br>
+→ 2(x+3) = 2−x &nbsp;→&nbsp; 2x+6 = 2−x &nbsp;→&nbsp; 3x = −4<br>
+<b>✓ x = −${F(4,3)} (doppia)</b>`
+},
+{num:362,
+ eq:`(${F('2a−1','a')})² − ${F('4a−2','a')} + ${F(3,4)} = 0`,
+ res:'2/3 ; 2',
+ hint:'Nota che (4a−2)/a = 2·(2a−1)/a. Poni t = (2a−1)/a e risolvi in t. C.E.: a ≠ 0.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> a ≠ 0 &nbsp;|&nbsp; Poniamo t = ${F('2a−1','a')}<br>
+t² − 2t + ${F(3,4)} = 0 &nbsp;→&nbsp; 4t² − 8t + 3 = 0<br>
+→ (2t−1)(2t−3) = 0 &nbsp;→&nbsp; t = ${F(1,2)} &nbsp; oppure &nbsp; t = ${F(3,2)}<br>
+<b>Caso t = 1/2:</b> ${F('2a−1','a')} = ${F(1,2)} → 4a−2 = a → a = ${F(2,3)}<br>
+<b>Caso t = 3/2:</b> ${F('2a−1','a')} = ${F(3,2)} → 4a−2 = 3a → a = 2<br>
+<b>✓ a = ${F(2,3)} &nbsp; oppure &nbsp; a = 2</b>`
+}
+];
+
+// ========================
+// EQUAZIONI LETTERALI DATA
+// ========================
+const letteraliEx=[
+{num:416,
+ eq:`(a² + 6)x² + 5 = 0`,
+ res:'impossibile ∀a',
+ hint:'Osserva il segno di (a²+6): può essere negativo per qualche valore di a?',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+A = a²+6. Poiché a² ≥ 0, si ha A = a²+6 ≥ 6 > 0 per ogni a ∈ ℝ.<br>
+C = 5 > 0. Quindi A e C hanno lo stesso segno.<br>
+Δ = 0 − 4(a²+6)·5 = −20(a²+6) < 0 &nbsp; ∀a<br>
+<b>✗ Impossibile per ogni valore reale di a.</b>`
+},
+{num:417,
+ eq:`b³x² = 2b⁴x`,
+ res:'b ≠ 0: x = 0 o x = 2b &nbsp;|&nbsp; b = 0: indeterminata',
+ hint:'Porta tutto a sinistra: b³x²−2b⁴x = 0. Raccogli b³x e discuti per b = 0 e b ≠ 0.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+b³x² − 2b⁴x = 0 &nbsp;→&nbsp; b³x(x − 2b) = 0<br>
+<b>Se b = 0:</b> &nbsp; 0 = 0 &nbsp;→&nbsp; <b>Indeterminata</b><br>
+<b>Se b ≠ 0:</b> &nbsp; b³ ≠ 0, quindi x = 0 oppure x − 2b = 0<br>
+&nbsp;&nbsp;&nbsp; <b>✓ x = 0 &nbsp; oppure &nbsp; x = 2b</b>`
+},
+{num:418,
+ eq:`x² − kx + 5k² = 0`,
+ res:'k ≠ 0: impossibile &nbsp;|&nbsp; k = 0: 0 (doppia)',
+ hint:'Calcola Δ = k² − 4·1·5k² e studia il segno al variare di k.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+A = 1, B = −k, C = 5k².<br>
+Δ = k² − 4·5k² = k² − 20k² = <b>−19k²</b><br>
+<b>Se k = 0:</b> &nbsp; x² = 0 &nbsp;→&nbsp; <b>x = 0 (doppia)</b><br>
+<b>Se k ≠ 0:</b> &nbsp; Δ = −19k² < 0 &nbsp;→&nbsp; <b>Impossibile</b>`
+},
+{num:419,
+ eq:`8bx + 2b³x² = 0`,
+ res:'b ≠ 0: x = 0 o x = −4/b² &nbsp;|&nbsp; b = 0: indeterminata',
+ hint:'Raccogli 2bx: 2bx(4 + b²x) = 0. Discuti per b = 0 e b ≠ 0.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+2bx(4 + b²x) = 0<br>
+<b>Se b = 0:</b> &nbsp; 0 = 0 &nbsp;→&nbsp; <b>Indeterminata</b><br>
+<b>Se b ≠ 0:</b> &nbsp; 2b ≠ 0, quindi x = 0 oppure 4 + b²x = 0<br>
+&nbsp;&nbsp;&nbsp; → b²x = −4 &nbsp;→&nbsp; x = −${F(4,'b²')}<br>
+&nbsp;&nbsp;&nbsp; <b>✓ x = 0 &nbsp; oppure &nbsp; x = −${F(4,'b²')}</b>`
+},
+{num:420,
+ eq:`4ax² + (2x)² = 0`,
+ res:'a ≠ −1: x = 0 (doppia) &nbsp;|&nbsp; a = −1: indeterminata',
+ hint:'Sviluppa (2x)² = 4x². Poi raccogli 4x². Discuti sul coefficiente.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+4ax² + 4x² = 0 &nbsp;→&nbsp; 4x²(a+1) = 0<br>
+<b>Se a ≠ −1:</b> &nbsp; 4(a+1) ≠ 0, quindi x² = 0 &nbsp;→&nbsp; <b>x = 0 (doppia)</b><br>
+<b>Se a = −1:</b> &nbsp; 4x²·0 = 0 &nbsp;→&nbsp; <b>Indeterminata</b>`
+},
+{num:421,
+ eq:`4tx − x + 3x²t = 0`,
+ res:'t = 0: x = 0 &nbsp;|&nbsp; t = 1/4: x = 0 (doppia) &nbsp;|&nbsp; t ≠ 0, 1/4: x = 0 o x = (1−4t)/3t',
+ hint:'Raccogli x: x(3tx + 4t − 1) = 0. Una soluzione è sempre x = 0. Analizza l\'altra.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+x(3tx + 4t − 1) = 0 &nbsp;→&nbsp; <b>x = 0</b> sempre, oppure 3tx = 1−4t<br>
+<b>Se t = 0:</b> &nbsp; −x = 0 &nbsp;→&nbsp; x = 0 &nbsp;→&nbsp; <b>x = 0 unica</b><br>
+<b>Se t = ${F(1,4)}:</b> &nbsp; ${F(3,4)}x = 0 &nbsp;→&nbsp; x = 0 &nbsp;→&nbsp; <b>x = 0 (doppia)</b><br>
+<b>Se t ≠ 0, ${F(1,4)}:</b> &nbsp; x = ${F('1−4t','3t')} &nbsp;→&nbsp; <b>✓ x = 0 oppure x = ${F('1−4t','3t')}</b>`
+},
+{num:422,
+ eq:`2${SQ(2)}mx − ${SQ(2)}mx² = 0`,
+ res:'m ≠ 0: x = 0 o x = 2 &nbsp;|&nbsp; m = 0: indeterminata',
+ hint:'Raccogli √2·mx: √2·mx(2−x) = 0. Discuti per m = 0 e m ≠ 0.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+${SQ(2)}mx(2−x) = 0<br>
+<b>Se m = 0:</b> &nbsp; 0 = 0 &nbsp;→&nbsp; <b>Indeterminata</b><br>
+<b>Se m ≠ 0:</b> &nbsp; ${SQ(2)}m ≠ 0, quindi x = 0 oppure 2−x = 0<br>
+&nbsp;&nbsp;&nbsp; <b>✓ x = 0 &nbsp; oppure &nbsp; x = 2</b>`
+},
+{num:425,
+ eq:`bx² + (b−2)x = 2`,
+ res:'b = 0: x = −1 &nbsp;|&nbsp; b = −2: x = −1 (doppia) &nbsp;|&nbsp; b ≠ 0, −2: x = 2/b oppure x = −1',
+ hint:'Porta tutto a sinistra. Prova x = −1: si verifica per ogni b? Poi fattorizza (x+1).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+bx²+(b−2)x−2 = 0<br>
+<b>Se b = 0:</b> &nbsp; −2x−2 = 0 &nbsp;→&nbsp; <b>x = −1</b><br>
+<b>Se b ≠ 0:</b> &nbsp; Proviamo x = −1: b−(b−2)−2 = b−b+2−2 = 0 ✓ sempre!<br>
+→ (x+1)(bx−2) = 0 &nbsp;→&nbsp; x = −1 oppure x = ${F(2,'b')}<br>
+&nbsp;&nbsp; <b>Se b = −2:</b> x = ${F(2,'−2')} = −1 &nbsp;→&nbsp; <b>x = −1 (doppia)</b><br>
+&nbsp;&nbsp; <b>Se b ≠ 0,−2:</b> <b>✓ x = −1 oppure x = ${F(2,'b')}</b>`
+},
+{num:426,
+ eq:`−x² = a(x + a)`,
+ res:'a = 0: x = 0 (doppia) &nbsp;|&nbsp; a ≠ 0: impossibile',
+ hint:'Porta in forma normale: x² + ax + a² = 0. Calcola Δ = a² − 4a².',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+x² + ax + a² = 0<br>
+Δ = a² − 4a² = −3a²<br>
+<b>Se a = 0:</b> &nbsp; x² = 0 &nbsp;→&nbsp; <b>x = 0 (doppia)</b><br>
+<b>Se a ≠ 0:</b> &nbsp; Δ = −3a² < 0 &nbsp;→&nbsp; <b>Impossibile</b>`
+},
+{num:427,
+ eq:`(kx)² − 2kx + 3 = 0`,
+ res:'impossibile ∀k',
+ hint:'Scrivi k²x² − 2kx + 3 = 0. Calcola Δ = 4k² − 12k². E se k = 0?',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+k²x² − 2kx + 3 = 0<br>
+<b>Se k = 0:</b> &nbsp; 0−0+3 = 0 &nbsp;→&nbsp; 3 = 0 &nbsp;→&nbsp; <b>Impossibile</b><br>
+<b>Se k ≠ 0:</b> &nbsp; A = k², B = −2k, C = 3<br>
+Δ = 4k² − 12k² = −8k² < 0 &nbsp;→&nbsp; <b>Impossibile</b><br>
+<b>✗ Impossibile per ogni k ∈ ℝ</b>`
+},
+{num:429,
+ eq:`b(x² + 1 + b) = (b+1)² − x²`,
+ res:'b = −1: indeterminata &nbsp;|&nbsp; b ≠ −1: x = ±1',
+ hint:'Porta tutto a sinistra e raccogli i termini in x² e i termini noti. Studia quando il coefficiente di x² è zero.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+bx²+b+b² = b²+2b+1−x²<br>
+→ (b+1)x² + (b−2b−1) = 0<br>
+→ (b+1)x² − (b+1) = 0<br>
+→ (b+1)(x²−1) = 0<br>
+<b>Se b = −1:</b> &nbsp; 0 = 0 &nbsp;→&nbsp; <b>Indeterminata</b><br>
+<b>Se b ≠ −1:</b> &nbsp; x² = 1 &nbsp;→&nbsp; <b>✓ x = ±1</b>`
+},
+{num:430,
+ eq:`8x² − 2bx − b² = 0`,
+ res:'b = 0: x = 0 (doppia) &nbsp;|&nbsp; b ≠ 0: x = b/2 o x = −b/4',
+ hint:'Δ = 4b² + 32b². Poi applica la formula. Verifica anche il caso b = 0.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>Se b = 0:</b> &nbsp; 8x² = 0 &nbsp;→&nbsp; <b>x = 0 (doppia)</b><br>
+<b>Se b ≠ 0:</b> &nbsp; A = 8, B = −2b, C = −b²<br>
+Δ = 4b² + 32b² = 36b² &nbsp;→&nbsp; ${SQ('Δ')} = 6|b|<br>
+x = ${F('2b ± 6b','16')}<br>
+&nbsp;&nbsp; <b>✓ x = ${F('8b','16')} = ${F('b','2')} &nbsp; oppure &nbsp; x = ${F('−4b','16')} = −${F('b','4')}</b>`
+},
+{num:431,
+ eq:`x² + 7bx = 1 − 7b`,
+ res:'b = 2/7: x = −1 (doppia) &nbsp;|&nbsp; b ≠ 2/7: x = −1 o x = 1−7b',
+ hint:'Porta in forma normale. Prova x = −1: si verifica? Poi fattorizza (x+1).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+x² + 7bx + 7b − 1 = 0<br>
+Proviamo x = −1: 1 − 7b + 7b − 1 = 0 ✓ sempre!<br>
+→ (x+1)(x + 7b−1) = 0 &nbsp;→&nbsp; x = −1 oppure x = 1−7b<br>
+<b>Se b = ${F(2,7)}:</b> &nbsp; 1−7·${F(2,7)} = 1−2 = −1 &nbsp;→&nbsp; <b>x = −1 (doppia)</b><br>
+<b>Se b ≠ ${F(2,7)}:</b> &nbsp; <b>✓ x = −1 oppure x = 1−7b</b>`
+},
+{num:432,
+ eq:`5(2 − x²) + kx² = 2k`,
+ res:'k = 5: indeterminata &nbsp;|&nbsp; k ≠ 5: x = ±√2',
+ hint:'Sviluppa e raccogli: metti in evidenza (k−5) sia a sinistra che a destra.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+10 − 5x² + kx² = 2k<br>
+→ (k−5)x² = 2k−10 = 2(k−5)<br>
+→ (k−5)(x²−2) = 0<br>
+<b>Se k = 5:</b> &nbsp; 0 = 0 &nbsp;→&nbsp; <b>Indeterminata</b><br>
+<b>Se k ≠ 5:</b> &nbsp; x² = 2 &nbsp;→&nbsp; <b>✓ x = ±${SQ(2)}</b>`
+},
+{num:433,
+ eq:`ax² + (2a−3)x + a − 3 = 0`,
+ res:'a = 0: x = −1 &nbsp;|&nbsp; a ≠ 0: x = −1 o x = (3−a)/a',
+ hint:'Se a = 0 l\'equazione è lineare. Per a ≠ 0, prova x = −1 e poi fattorizza.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>Se a = 0:</b> &nbsp; −3x − 3 = 0 &nbsp;→&nbsp; <b>x = −1</b><br>
+<b>Se a ≠ 0:</b> &nbsp; Proviamo x = −1:<br>
+a·1 + (2a−3)(−1) + a−3 = a−2a+3+a−3 = 0 ✓ sempre!<br>
+→ (x+1)(ax + a−3) = 0<br>
+→ x = −1 &nbsp; oppure &nbsp; ax = 3−a &nbsp;→&nbsp; x = ${F('3−a','a')}<br>
+<b>✓ x = −1 &nbsp; oppure &nbsp; x = ${F('3−a','a')}</b>`
+},
+{num:440,
+ eq:`${F('x² + b','x')} = x&thinsp;(1 + ${F(1,'b')})`,
+ res:'b = 0: perde significato &nbsp;|&nbsp; b ≠ 0: x = ±b',
+ hint:'C.E. incognita: x ≠ 0. C.E. parametro: b ≠ 0. Moltiplica per x e semplifica.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, b ≠ 0.<br>
+Molt. per x: &nbsp; x² + b = x² + ${F('x²','b')}<br>
+→ b = ${F('x²','b')} &nbsp;→&nbsp; x² = b²<br>
+Verifica x ≠ 0: poiché b ≠ 0, allora ±b ≠ 0 ✓<br>
+<b>✓ x = ±b</b>`
+},
+{num:441,
+ eq:`${F('3x²+1','x')} − ${F('x','a')} + 3a = 3(a+x)`,
+ res:'a = 0: perde signif. &nbsp;|&nbsp; a > 0: x = ±√a &nbsp;|&nbsp; a < 0: impossibile',
+ hint:'C.E.: x ≠ 0, a ≠ 0. M.C.M. = ax. Moltiplica tutto per ax e semplifica.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, a ≠ 0 &nbsp;|&nbsp; <b>M.C.M. = ax</b><br>
+a(3x²+1) − x² + 3a²x = 3ax(a+x)<br>
+→ 3ax²+a − x² + 3a²x = 3a²x + 3ax²<br>
+→ a − x² = 0 &nbsp;→&nbsp; x² = a<br>
+<b>Se a > 0:</b> &nbsp; <b>✓ x = ±${SQ('a')}</b><br>
+<b>Se a ≤ 0:</b> &nbsp; <b>Impossibile</b>`
+},
+{num:442,
+ eq:`b&thinsp;(1 − ${F(2,'2−x')}) = x`,
+ res:'b = 0: x = 0 &nbsp;|&nbsp; b = −2: x = 0 (doppia) &nbsp;|&nbsp; b ≠ 0, −2: x = 0 o x = b+2',
+ hint:'C.E.: x ≠ 2. Semplifica: 1 − 2/(2−x) = (2−x−2)/(2−x) = −x/(2−x).',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 2.<br>
+1 − ${F(2,'2−x')} = ${F('2−x−2','2−x')} = ${F('−x','2−x')}<br>
+→ b·${F('−x','2−x')} = x &nbsp;→&nbsp; −bx = x(2−x)<br>
+→ x(2−x+b) = 0 &nbsp;→&nbsp; x(b+2−x) = 0<br>
+x = 0 ✓ &nbsp; oppure &nbsp; x = b+2<br>
+<b>Se b = 0:</b> x = b+2 = 2 ✗ (esclusa) &nbsp;→&nbsp; <b>x = 0</b><br>
+<b>Se b = −2:</b> x = 0 e x = 0 &nbsp;→&nbsp; <b>x = 0 (doppia)</b><br>
+<b>Se b ≠ 0, −2:</b> <b>✓ x = 0 oppure x = b+2</b>`
+},
+{num:444,
+ eq:`${F('x − 6b','3')} = ${F('2b','x − 1')}`,
+ res:'b = 0: x = 0 &nbsp;|&nbsp; b = −1/6: x = 0 (doppia) &nbsp;|&nbsp; b ≠ 0, −1/6: x = 0 o x = 1+6b',
+ hint:'C.E.: x ≠ 1. Prodotto incrociato: (x−6b)(x−1) = 6b. Porta in forma normale.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 1.<br>
+(x−6b)(x−1) = 6b<br>
+→ x² − x − 6bx + 6b = 6b<br>
+→ x² − x − 6bx = 0 &nbsp;→&nbsp; x(x − 1 − 6b) = 0<br>
+x = 0 ✓ &nbsp; oppure &nbsp; x = 1+6b<br>
+<b>Se b = 0:</b> x = 1+6·0 = 1 ✗ (esclusa) &nbsp;→&nbsp; <b>x = 0</b><br>
+<b>Se b = −${F(1,6)}:</b> x = 1−1 = 0 &nbsp;→&nbsp; <b>x = 0 (doppia)</b><br>
+<b>Se b ≠ 0, −${F(1,6)}:</b> <b>✓ x = 0 oppure x = 1+6b</b>`
+},
+{num:445,
+ eq:`${F('4(2a−x)','x')} + ${F('x','a')} = 2`,
+ res:'a = 0: perde signif. &nbsp;|&nbsp; a ≠ 0: x = 2a o x = 4a',
+ hint:'C.E.: x ≠ 0, a ≠ 0. M.C.M. = ax. Moltiplica tutto per ax e risolvi.',
+ sol:`<div class="sol-title">📋 Svolgimento guidato</div>
+<b>C.E.:</b> x ≠ 0, a ≠ 0 &nbsp;|&nbsp; <b>M.C.M. = ax</b><br>
+4a(2a−x) + x² = 2ax<br>
+→ 8a² − 4ax + x² = 2ax<br>
+→ x² − 6ax + 8a² = 0<br>
+→ (x−2a)(x−4a) = 0<br>
+Se a ≠ 0: 2a ≠ 0 e 4a ≠ 0 ✓<br>
+<b>✓ x = 2a &nbsp; oppure &nbsp; x = 4a</b>`
+}
+];
+
+// ========================
+// STATE
+// ========================
+const PASS='equazionesegreta2026';
+let unlocked=false;
+let doneF=new Set(), doneL=new Set();
+
+// ========================
+// RENDER FUNCTIONS
+// ========================
+function renderExercises(arr,containerId,type){
+  const c=document.getElementById(containerId);
+  arr.forEach((ex,i)=>{
+    const cardId=`card-${type}-${i}`;
+    const hintId=`hint-${type}-${i}`;
+    const solId=`sol-${type}-${i}`;
+    const chkId=`chk-${type}-${i}`;
+    const badgeCls=type==='f'?'baf':'bal';
+    const cardCls=type==='f'?'ef':'el';
+    c.innerHTML+=`
+<div class="ex-card ${cardCls}" id="${cardId}">
+  <div class="ex-top">
+    <span class="ex-badge ${badgeCls}">${ex.num}</span>
+    <span class="ex-eq">${ex.eq}</span>
+    <div class="ex-chk-wrap">
+      <label for="${chkId}">Fatto</label>
+      <input type="checkbox" id="${chkId}" onchange="markDone('${type}',${i},this)">
+    </div>
+  </div>
+  <div style="margin-top:8px;padding-left:46px">
+    <span style="font-size:.78rem;color:#90a4ae">Risultato: </span>
+    <span class="ex-res">${ex.res}</span>
+  </div>
+  <div class="ex-btns">
+    <button class="btn-h" onclick="toggleHint('${hintId}',this)">💡 Suggerimento</button>
+    <button class="btn-s locked" id="sbtn-${type}-${i}" onclick="toggleSol('${solId}',this)">🔒 Svolgimento</button>
+  </div>
+  <div class="hint-box" id="${hintId}">${ex.hint}</div>
+  <div class="sol-box" id="${solId}">${ex.sol}</div>
+</div>`;
+  });
+}
+
+// ========================
+// TAB SWITCHING
+// ========================
+function showTab(name,btn,code){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.classList.remove('at','af','al');
+  });
+  document.getElementById('tab-'+name).classList.add('active');
+  const clsMap={t:'at',f:'af',l:'al'};
+  btn.classList.add(clsMap[code]);
+}
+
+// ========================
+// HINT TOGGLE
+// ========================
+function toggleHint(id,btn){
+  const box=document.getElementById(id);
+  box.classList.toggle('on');
+  btn.textContent=box.classList.contains('on')?'🙈 Nascondi':'💡 Suggerimento';
+}
+
+// ========================
+// MODAL
+// ========================
+// Toggle solution (only if unlocked)
+function toggleSol(solId, btn){
+  if(!unlocked){ openUnlock(); return; }
+  const box=document.getElementById(solId);
+  box.classList.toggle('on');
+  btn.textContent=box.classList.contains('on')?'📖 Nascondi':'📖 Svolgimento';
+}
+
+function openUnlock(){
+  document.getElementById('modal').classList.add('on');
+  document.getElementById('minput').value='';
+  document.getElementById('merr').classList.remove('on');
+  setTimeout(()=>document.getElementById('minput').focus(),100);
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('on');
+}
+function checkPass(){
+  const val=document.getElementById('minput').value;
+  if(val===PASS){
+    unlocked=true;
+    closeModal();
+    // Update all solution buttons
+    document.querySelectorAll('.btn-s').forEach(b=>{
+      b.classList.remove('locked');
+      b.textContent='📖 Svolgimento';
+    });
+    // Update banners
+    ['f','l'].forEach(t=>{
+      const ub=document.getElementById('ub-'+t);
+      if(ub){ ub.classList.add('unlocked'); }
+      const ubt=document.getElementById('ub-'+t+'-text');
+      if(ubt) ubt.textContent='✅ Svolgimenti sbloccati — clicca su ciascun esercizio per aprire lo svolgimento';
+      const ubb=document.getElementById('ub-'+t+'-btn');
+      if(ubb){ ubb.textContent='🔓 Sbloccati'; ubb.classList.add('unlocked'); ubb.disabled=true; }
+    });
+  } else {
+    document.getElementById('merr').classList.add('on');
+    document.getElementById('minput').value='';
+    document.getElementById('minput').focus();
+  }
+}
+document.getElementById('modal').addEventListener('click',function(e){
+  if(e.target===this) closeModal();
+});
+
+// ========================
+// MARK DONE / PROGRESS
+// ========================
+function markDone(type,idx,chk){
+  const set=type==='f'?doneF:doneL;
+  const total=type==='f'?fratteEx.length:letteraliEx.length;
+  const cardId=`card-${type}-${idx}`;
+  if(chk.checked){set.add(idx);document.getElementById(cardId).classList.add('done');}
+  else{set.delete(idx);document.getElementById(cardId).classList.remove('done');}
+  const cnt=set.size;
+  const pct=Math.round(cnt/total*100);
+  if(type==='f'){
+    document.getElementById('cnt-f').textContent=cnt;
+    document.getElementById('pb-f').style.width=pct+'%';
+  } else {
+    document.getElementById('cnt-l').textContent=cnt;
+    document.getElementById('pb-l').style.width=pct+'%';
+  }
+}
+
+// ========================
+// INIT
+// ========================
+renderExercises(fratteEx,'exf','f');
+renderExercises(letteraliEx,'exl','l');
+</script>
+</body>
+</html>
